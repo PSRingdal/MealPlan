@@ -1,7 +1,46 @@
 require "test_helper"
 
 class RecipeControllerTest < ActionDispatch::IntegrationTest
-  # test "the truth" do
-  #   assert true
-  # end
+ test "Should save a recipe" do
+  login_as users(:bob)
+
+  assert_difference("Recipe.count", 1) do
+      post save_recipe_url(52840)
+  end
+
+  recipe = Recipe.find_by(external_id: 52840)
+  assert_not_nil(recipe)
+  assert_equal(true, recipe.saved)
+ end
+
+ test "Should unsave recipe through json request" do
+  bob = users(:bob)
+  Recipe.create(title: "Fettuccine Alfredo", external_id: 53064, user_id: bob.id, saved: true)
+  recipe = Recipe.find_by(external_id: 53064)
+
+  login_as users(:bob)
+
+  assert_difference("Recipe.count", 0) do
+    post unsave_recipe_url(recipe.external_id), as: :json
+  end
+
+  recipe = Recipe.find_by(external_id: 53064)
+  assert_not_nil(recipe)
+  assert_equal(false, recipe.saved)
+ end
+
+  test "Should unsave recipe through html request" do
+  bob = users(:bob)
+  recipe = Recipe.create(title: "Broccoli & Stilton soup", external_id: 52848, user_id: bob.id, saved: true)
+
+  login_as users(:bob)
+
+  assert_difference("Recipe.count", 0) do
+    post unsave_recipe_url(recipe)
+  end
+
+  recipe = Recipe.find_by(external_id: 52848)
+  assert_not_nil(recipe)
+  assert_equal(false, recipe.saved)
+ end
 end
