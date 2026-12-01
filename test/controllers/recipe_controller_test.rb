@@ -27,6 +27,7 @@ class RecipeControllerTest < ActionDispatch::IntegrationTest
   recipe = Recipe.find_by(external_id: 53064)
   assert_not_nil(recipe)
   assert_equal(false, recipe.saved)
+  assert_equal "application/json", @response.media_type
  end
 
   test "should unsave recipe through html request" do
@@ -42,6 +43,7 @@ class RecipeControllerTest < ActionDispatch::IntegrationTest
   recipe = Recipe.find_by(external_id: 52848)
   assert_not_nil(recipe)
   assert_equal(false, recipe.saved)
+  assert_equal "text/html", @response.media_type
  end
 
  test "should show recipe" do
@@ -51,4 +53,18 @@ class RecipeControllerTest < ActionDispatch::IntegrationTest
    get recipe_url(recipe.external_id)
    assert_response :success
  end
+
+ test "should show recipes index" do
+  login_as users(:bob)
+
+  get recipes_url
+  assert_response :success
+end
+
+test "should return turbo stream response for review" do
+  login_as users(:bob)
+  post recipes_review_url, params: { meal_ids: [ "53334" ] }, xhr: true
+  assert_response :success
+  assert_equal "text/vnd.turbo-stream.html", @response.media_type
+end
 end
