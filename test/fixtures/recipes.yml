@@ -9,5 +9,5 @@ chicken_curry:
 beef_stew:
   user: bob
   title: Beef Stew
-  external_id: "67890"
+  external_id: "53211"
   image_url: "https://example.com/beef.jpg"

@@ -1,7 +1,7 @@
 require "test_helper"
 
 class RecipeControllerTest < ActionDispatch::IntegrationTest
- test "Should save a recipe" do
+ test "should save a recipe" do
   login_as users(:bob)
 
   assert_difference("Recipe.count", 1) do
@@ -13,7 +13,7 @@ class RecipeControllerTest < ActionDispatch::IntegrationTest
   assert_equal(true, recipe.saved)
  end
 
- test "Should unsave recipe through json request" do
+ test "should unsave recipe through json request" do
   bob = users(:bob)
   Recipe.create(title: "Fettuccine Alfredo", external_id: 53064, user_id: bob.id, saved: true)
   recipe = Recipe.find_by(external_id: 53064)
@@ -29,7 +29,7 @@ class RecipeControllerTest < ActionDispatch::IntegrationTest
   assert_equal(false, recipe.saved)
  end
 
-  test "Should unsave recipe through html request" do
+  test "should unsave recipe through html request" do
   bob = users(:bob)
   recipe = Recipe.create(title: "Broccoli & Stilton soup", external_id: 52848, user_id: bob.id, saved: true)
 
@@ -42,5 +42,13 @@ class RecipeControllerTest < ActionDispatch::IntegrationTest
   recipe = Recipe.find_by(external_id: 52848)
   assert_not_nil(recipe)
   assert_equal(false, recipe.saved)
+ end
+
+ test "should show recipe" do
+  login_as users(:bob)
+
+   recipe = recipes(:beef_stew)
+   get recipe_url(recipe.external_id)
+   assert_response :success
  end
 end
