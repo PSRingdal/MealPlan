@@ -1,11 +1,25 @@
 require "application_system_test_case"
 
 class MealPlansTest < ApplicationSystemTestCase
-  test "visiting the index" do
-    login_as users(:alice)
-    visit meal_plans_url
+  test "should create meal plan with a recipe" do
+    login_as users(:bob)
+    visit recipes_url
+    within(".card", text: "Broccoli & Stilton soup") do
+      click_on "Add to plan"
+    end
 
-    save_and_open_screenshot
-    assert_selector "h1", text: "Your meal plans"
+    click_on "Your plan"
+
+    assert_text "Broccoli & Stilton soup"
+
+    click_on "Build your plan"
+
+    date = Date.current
+
+    fill_in "Select date", with: date
+    click_on "Build Plan"
+
+    assert_text Date.current.strftime("%a %d %b")
+    assert_text "Broccoli & Stilton soup"
   end
 end
