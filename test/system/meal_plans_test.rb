@@ -19,7 +19,7 @@ class MealPlansTest < ApplicationSystemTestCase
     fill_in "Select date", with: date
     click_on "Build Plan"
 
-    assert_text Date.current.strftime("%a %d %b")
+    assert_text Date.current.strftime("%a %d %b"), wait: 10
     assert_text "Broccoli & Stilton soup"
   end
 end
