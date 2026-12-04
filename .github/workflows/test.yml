@@ -27,13 +27,6 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - name: Set up Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: yarn
-      - name: Yarn install
-        run: yarn install --frozen-lockfile
       - name: Prepare DB
         run: |
           cp config/database.github.yml config/database.yml
