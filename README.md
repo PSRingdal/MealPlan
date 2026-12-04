@@ -1,5 +1,7 @@
 # EasyPlate 🍽️
 
+![Tests](https://github.com/PSRingdal/MealPlan/actions/workflows/test.yml/badge.svg)
+
 A full-stack meal planning application built with Ruby on Rails. Discover recipes, save favourites, organise meals by date and get automatically generated grocery lists.
 
 **Live Demo:** [EasyPlate](https://easy-plate-eu-65218bb12f71.herokuapp.com)
