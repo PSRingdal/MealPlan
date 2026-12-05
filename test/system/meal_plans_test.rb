@@ -33,4 +33,19 @@ class MealPlansTest < ApplicationSystemTestCase
     visit recipes_saved_url
     assert_text "Broccoli & Stilton soup"
   end
+
+  test "should unsave a recipe" do
+    login_as users(:bob)
+    visit recipes_url
+    within(".card", text: "Broccoli & Stilton soup") do
+      find(".favourite-btn").click
+      assert_selector "i[data-saved='true']"
+    end
+
+    visit recipes_saved_url
+    within(".card", text: "Broccoli & Stilton soup") do
+      find(".favourite-btn").click
+    end
+    assert_no_selector ".card", text: "Broccoli & Stilton soup"
+  end
 end
