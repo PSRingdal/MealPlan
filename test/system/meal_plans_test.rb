@@ -22,4 +22,15 @@ class MealPlansTest < ApplicationSystemTestCase
     assert_text Date.current.strftime("%a %d %b")
     assert_text "Broccoli & Stilton soup"
   end
+
+  test "should save a recipe" do
+    login_as users(:bob)
+    visit recipes_url
+    within(".card", text: "Broccoli & Stilton soup") do
+      find(".favourite-btn").click
+      assert_selector "i[data-saved='true']"
+    end
+    visit recipes_saved_url
+    assert_text "Broccoli & Stilton soup"
+  end
 end

@@ -43,6 +43,7 @@ export default class extends Controller {
     });
 
       if (response.ok) {
+        heartIcon.dataset.saved = "true"
         console.log(response.status)
       }
 
@@ -74,6 +75,7 @@ export default class extends Controller {
     });
 
       if (response.ok) {
+        heartIcon.dataset.saved = "false"
         console.log(response.status)
         card.remove()
       }
